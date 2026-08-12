@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette pulled from the ghat photo: dusk gold, marigold, deep brown-black */
+  --color-dusk-50: #fdf6ea;
+  --color-dusk-100: #f6e6c4;
+  --color-marigold-400: #e8a33d;
+  --color-marigold-500: #d98b1f;
+  --color-marigold-600: #b9701a;
+  --color-riverbrown-800: #2a1c10;
+  --color-riverbrown-900: #180f08;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-glass:
+    0 16px 40px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html {
+  height: 100%;
+  /* Fallback fill only — this becomes the canvas paint. body is left
+     transparent on purpose: a background painted on body itself would
+     be an in-flow box and paint OVER the fixed, negative z-index
+     .hero-bg image below, even though it's a descendant in the DOM. */
+  background: var(--color-riverbrown-900);
+  color: var(--color-dusk-50);
+  font-family: var(--font-sans);
+}
+
+body {
+  height: 100%;
+  background: transparent;
+}
+
+/* ---------- Fixed background, orientation-aware ---------- */
+.hero-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, rgba(15, 9, 5, 0.55) 65%, rgba(10, 6, 3, 0.85) 100%),
+    url("/bg/scene-wide.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(15, 9, 5, 0.6) 60%, rgba(10, 6, 3, 0.9) 100%),
+      url("/bg/scene-tall.jpg");
+  }
+}
+
+/* ---------- Fixed grain overlay ---------- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Glass recipe for the player ---------- */
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.065));
+  backdrop-filter: blur(40px) saturate(1.7);
+  -webkit-backdrop-filter: blur(40px) saturate(1.7);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ---------- Safe-area aware corner offsets ---------- */
+.safe-t {
+  top: max(1rem, env(safe-area-inset-top));
+}
+.safe-b {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-l {
+  left: max(1rem, env(safe-area-inset-left));
+}
+.safe-r {
+  right: max(1rem, env(safe-area-inset-right));
+}
+.safe-pt {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* ---------- Vinyl spin ---------- */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vinyl-spin {
+  animation: vinyl-spin 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin {
+    animation: none;
+  }
+}
+
+/* ---------- Seek bar ---------- */
+.seek-rail {
+  background: rgba(255, 255, 255, 0.15);
+}
+.seek-fill {
+  background: var(--color-marigold-400);
+  box-shadow: 0 0 10px 1px rgba(232, 163, 61, 0.55);
+}
